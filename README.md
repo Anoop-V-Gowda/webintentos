@@ -79,51 +79,6 @@ flowchart TD
     RETRY -->|"Pass / Final Fail"| LOG
 ```
 
----
-
-## Setup Steps
-
-1. npm install
-cp .env.example .env.local
-# edit .env.local:
-#   GEMINI_API_KEY=your_key_here
-#   GEMINI_MODEL=gemini-flash-latest
-
-2. **Run the development server**:
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-3. **Production build check**:
-   ```bash
-   npm run build
-   ```
-
----
-
-## Demo Walkthrough & Test Cases
-
-1. **Login as Viewer (`Asha`)**
-   - Verify the header shows `Asha` (`viewer`) with a **Logout** button, only Asha's 8 transactions appear, and no Export CSV button is visible.
-   - **`Find why payment T002 failed`**: Smooth-scrolls to the Payments table, filters to `T002`, and opens the Record Detail panel (`3D Secure (3DS2) authentication timed out after customer challenge`).
-   - **`Find why payment T004 failed`**: Denied cleanly (`"You don't have permission to view payment T004. Ask an admin."`) because `T004` belongs to another customer; recorded in the Audit Log.
-   - **`Show failed payments from yesterday and export them`**: Filters Asha's failed payments from yesterday, then marks export **Not allowed** (`"You don't have permission to export. Ask an admin."`).
-   - **`Compare my three biggest failed payments`**: Navigates to `/reports` and compares only Asha's 3 largest failed payments (`T013`, `T002`, `T020`).
-   - Check the bottom panel: shows **Recent requests** (`Done`, `Not allowed`, `Needs info`).
-
-2. **`"How it works"` Toggle (Both Roles)**
-   - Toggle **How it works: ON** in the header to inspect step numbers, raw action codes (`navigate`, `filter`, `open_record`, `export`, `summarize`), parameters, and technical verification logs. Toggle **OFF** to return to plain-English mode.
-
-3. **Logout & Login as Admin (`Priya`)**
-   - Verify all 30 customer payments are visible and **Export CSV** is enabled.
-   - **`Show failed payments below 2000`**: Smooth-scrolls to the Payments table and filters by both `status=failed` and `amount < $2,000` (`T011` and `T016`).
-   - **`Show failed payments from yesterday and export them`**: Filters all failed payments from yesterday and downloads a CSV via `/api/export`.
-   - **`Compare my three biggest failed payments`**: Compares the top 3 failed payments across all customers (`T009`, `T004`, `T024`).
-   - **`fix the thing`**: Triggers a clarifying question with tappable workflow options.
-   - Check **Full Audit Log (Admin)**: Shows Asha's earlier denied attempts and Admin runs; clicking **Download CSV** downloads the audit CSV and auto-dismisses the confirmation banner after 5 seconds.
-
----
 
 ## AI Disclosure
 
